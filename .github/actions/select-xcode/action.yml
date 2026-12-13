@@ -4,6 +4,10 @@ description: Selects Xcode 27.1 using xcode-select, as ios-app does
 runs:
   using: 'composite'
   steps:
+    - name: Runner marker
+      shell: bash
+      run: |
+        echo "runner=$(hostname) user=$(id -un) sudo=$(sudo -n true && echo yes || echo no)"
     - name: Select Xcode 27.1
       shell: bash
       run: |
